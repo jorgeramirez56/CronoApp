@@ -23,10 +23,10 @@ import androidx.compose.ui.unit.dp
 import com.mexiti.cronoapp.R
 
 @Composable
-fun FloatButton(onClick: () -> Unit ){
+fun FloatButton(onClick: () -> Unit){
     FloatingActionButton(
         onClick = onClick,
-        containerColor = MaterialTheme.colorScheme.primary,
+        containerColor = MaterialTheme.colorScheme.inverseSurface,
         contentColor = Color.White
         ) {
         Icon(imageVector = Icons.Default.Add, contentDescription = "Agregar")

@@ -7,13 +7,17 @@ import com.mexiti.cronoapp.repository.CronosRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @HiltViewModel
 class DataViewModel @Inject constructor(
     private val repository:CronosRepository):ViewModel() {
         private val _cronoList = MutableStateFlow<List<Cronos>>(emptyList())
+    val cronolist = _cronoList.asStateFlow()
     init {
         viewModelScope.launch(Dispatchers.IO) {
 
@@ -28,6 +32,12 @@ class DataViewModel @Inject constructor(
         }
 
     }
+    suspend fun getCronByID(id: Long): Cronos?{
+        return withContext(Dispatchers.IO){
+            repository.getCronByID(id).firstOrNull()
+        }
+    }
+
     fun addCrono(crono:Cronos) = viewModelScope.launch { repository.addCrono(crono) }
     fun updateCrono(crono:Cronos) = viewModelScope.launch { repository.updateCrono(crono) }
     fun deleteCrono(crono: Cronos) = viewModelScope.launch { repository.deleteCrono(crono) }

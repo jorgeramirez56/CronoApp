@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Divider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -17,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -40,11 +43,17 @@ fun MainTitle(title: String){
 @Composable
 fun MainTextField(value: String,
                   onValueChange: (String) -> Unit,
-                  label: String){
+                  label: String,
+                  keyboardType: KeyboardType = KeyboardType.Text
+){
 
     OutlinedTextField(value = value,
         onValueChange =onValueChange,
         label = { Text(text = label) },
+        keyboardOptions = KeyboardOptions(
+            keyboardType = keyboardType,
+            imeAction = ImeAction.Next // o ImeAction.Done, si es el último
+        ),
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 30.dp)
@@ -74,7 +83,7 @@ fun CronCard(title: String,
             Row {
                 Icon(painter = painterResource(id = R.drawable.icon_timer_24),
                     contentDescription = "",
-                    tint = Color.Gray
+                    tint = Color.DarkGray
                 )
                 Text(text = crono, fontSize = 20.sp)
             }
