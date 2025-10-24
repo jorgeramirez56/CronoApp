@@ -119,7 +119,7 @@ fun ContentAddView(it:PaddingValues,
             MainTextField(value = latitudeInput,
                 onValueChange = { latitudeInput = it }  ,
                 label = "Latitud (Double)",
-                keyboardType = KeyboardType.Number // Permite números decimales
+                keyboardType = KeyboardType.Number
             )
 
             Spacer(modifier = Modifier.height(10.dp))

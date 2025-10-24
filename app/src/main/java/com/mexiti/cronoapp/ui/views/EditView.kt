@@ -177,7 +177,7 @@ import com.mexiti.cronoapp.ui.components.formatTiempo
 import com.mexiti.cronoapp.viewmodel.CronometroViewModel
 import com.mexiti.cronoapp.viewmodel.DataViewModel
 
-// La función EditView (Scaffold/TopBar) se mantiene igual
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditView(navController: NavController,
@@ -217,18 +217,17 @@ fun ContentEditView(it: PaddingValues,
     val state = cronometroVM.state
 
     // 1. Estados locales para los nuevos campos
-    // Usamos el valor inicial de Cronos.latitude (Double) convertido a String
+    // valor inicial de Cronos.latitude (Double) convertido a String
     var latitudeInput by remember { mutableStateOf("") }
-    // Usamos el valor inicial de Cronos.isFavorite (Boolean)
+    // valor inicial de Cronos.isFavorite (Boolean)
     var isFavorite by remember { mutableStateOf(false) }
 
-    // 2. Efecto para cargar el registro y actualizar los ViewModels al inicio
+    // 2. Cargar el registro y actualizar los ViewModels al inicio
     LaunchedEffect(key1 = Unit) {
-        // Carga los datos del cronómetro (título y tiempo) en el estado del VM
         cronometroVM.getCronoById(id)
 
-        // Asumiendo que dataVM tiene una función para obtener el registro completo
-        val cronos = dataVM.getCronByID(id)// <<-- NECESITAS ESTA FUNCIÓN EN DataVM
+        //
+        val cronos = dataVM.getCronByID(id)
 
         // Actualiza los estados locales con los datos del registro
         cronos?.let {
@@ -274,7 +273,7 @@ fun ContentEditView(it: PaddingValues,
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // 3. Campo para LATITUD (Double)
+        // 3. Campo para (Double)
         MainTextField(value = latitudeInput,
             onValueChange = { latitudeInput = it }  ,
             label = "Latitud (Double)",
@@ -283,7 +282,7 @@ fun ContentEditView(it: PaddingValues,
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // 4. Campo para ES FAVORITO (Boolean)
+        // 4. Campo para (boolean)
         Row(
             modifier = Modifier
                 .fillMaxWidth(0.8f)
@@ -303,14 +302,14 @@ fun ContentEditView(it: PaddingValues,
             // Conversión segura de Latitud a Double
             val latitudeValue = latitudeInput.toDoubleOrNull() ?: 0.0
 
-            // 5. Se llama a updateCrono con las 4 propiedades
+            // 5. Llama a updateCrono
             dataVM.updateCrono(
                 Cronos(
                     id = id,
                     title = state.title,
                     crono = cronometroVM.time,
-                    latitude = latitudeValue, // <-- Dato Double añadido
-                    isFavorite = isFavorite   // <-- Dato Boolean añadido
+                    latitude = latitudeValue,
+                    isFavorite = isFavorite
                 )
             )
             navController.popBackStack()
